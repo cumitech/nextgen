@@ -26,6 +26,12 @@ use moodle_url;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost\output\core_renderer {
+    /** @var string Google Tag Manager container ID. */
+    private const GOOGLE_TAG_MANAGER_ID = 'GTM-TZFSNL9D';
+
+    /** @var bool Whether the GTM bootstrap has already been added to this response. */
+    private static $tagmanageradded = false;
+
     /** @var bool The blog index heading is replaced once per page. */
     private static $blogheadingreplaced = false;
 
@@ -87,7 +93,26 @@ class core_renderer extends \theme_boost\output\core_renderer {
         if (!is_string($html)) {
             return '';
         }
+        if (!self::$tagmanageradded && strpos($html, self::GOOGLE_TAG_MANAGER_ID) === false) {
+            $html .= $this->google_tag_manager_head_html();
+            self::$tagmanageradded = true;
+        }
         return $html . $this->seo_head_html();
+    }
+
+    /**
+     * Load the GTM container asynchronously after initializing its data layer.
+     *
+     * @return string
+     */
+    private function google_tag_manager_head_html(): string {
+        $script = "window.dataLayer = window.dataLayer || [];\n" .
+            "window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});\n" .
+            "(function(w,d,s,l,i){var f=d.getElementsByTagName(s)[0],j=d.createElement(s);" .
+            "j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;" .
+            "f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" .
+            self::GOOGLE_TAG_MANAGER_ID . "');";
+        return \html_writer::script($script);
     }
 
     /**
