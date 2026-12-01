@@ -153,17 +153,19 @@ if ($ADMIN->fulltree) {
         'theme_nextgen/contactemail',
         get_string('contactemail', 'theme_nextgen'),
         get_string('contactemaildesc', 'theme_nextgen'),
-        '',
+        \theme_nextgen\local\organisation::DEFAULT_EMAIL,
         PARAM_EMAIL
     );
     $page->add($setting);
 
-    $setting = new admin_setting_configtext(
+    $setting = new admin_setting_configtextarea(
         'theme_nextgen/contactphone',
         get_string('contactphone', 'theme_nextgen'),
         get_string('contactphonedesc', 'theme_nextgen'),
         \theme_nextgen\local\organisation::DEFAULT_PHONE,
-        PARAM_TEXT
+        PARAM_TEXT,
+        60,
+        3
     );
     $page->add($setting);
 

@@ -33,16 +33,13 @@
                     {{#contactemail}}
                         <li><a href="mailto:{{contactemail}}">{{contactemail}}</a></li>
                     {{/contactemail}}
-                    {{#contactphone}}
+                    {{#phones}}
                         <li>
-                            {{#contactphonehref}}
-                                <a href="tel:{{contactphonehref}}">{{contactphone}}</a>
-                            {{/contactphonehref}}
-                            {{^contactphonehref}}
-                                {{contactphone}}
-                            {{/contactphonehref}}
+                            {{#label}}{{label}}: {{/label}}
+                            {{#url}}<a href="{{url}}">{{display}}</a>{{/url}}
+                            {{^url}}{{display}}{{/url}}
                         </li>
-                    {{/contactphone}}
+                    {{/phones}}
                     {{#offices}}
                         <li class="ng-footer-office">
                             {{#label}}<span class="ng-footer-office-label">{{label}}</span>{{/label}}

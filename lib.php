@@ -833,8 +833,7 @@ function theme_nextgen_footer_context($theme): array {
     if ($email !== '' && !validate_email($email)) {
         $email = '';
     }
-    $phone = trim(theme_nextgen_setting($theme, 'contactphone'));
-    $dial = preg_replace('/[^0-9+]/', '', $phone);
+    $phones = \theme_nextgen\local\organisation::phones();
     $offices = \theme_nextgen\local\organisation::offices();
 
     $copyright = theme_nextgen_setting($theme, 'copyright');
@@ -867,11 +866,10 @@ function theme_nextgen_footer_context($theme): array {
         'social' => $social,
         'variant' => 'footer',
         'showlabels' => false,
-        'hascontact' => ($email !== '' || $phone !== '' || $offices),
+        'hascontact' => ($email !== '' || !empty($phones) || $offices),
         'offices' => $offices,
         'contactemail' => $email,
-        'contactphone' => $phone,
-        'contactphonehref' => $dial,
+        'phones' => $phones,
         'copyright' => $copyright,
         'privacyurl' => $privacy,
         'termsurl' => $terms,

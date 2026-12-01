@@ -260,21 +260,20 @@ class public_page {
         }
 
         $email = organisation::email();
-        $phone = organisation::phone();
+        $phones = organisation::phones();
         $offices = organisation::offices();
 
         return [
             'formtitle' => get_string('contactformtitle', 'theme_nextgen'),
             'formlead' => get_string('contactformlead', 'theme_nextgen'),
             'response' => get_string('contactresponse', 'theme_nextgen'),
-            'haschannels' => ($email !== '' || $phone !== null || $offices),
+            'haschannels' => ($email !== '' || !empty($phones) || $offices),
             'channelstitle' => get_string('contactchannels', 'theme_nextgen'),
             'hasemail' => $email !== '',
             'email' => $email,
             'emailurl' => $email !== '' ? 'mailto:' . $email : '',
-            'hasphone' => $phone !== null,
-            'phone' => $phone['display'] ?? '',
-            'phoneurl' => $phone['url'] ?? '',
+            'hasphone' => !empty($phones),
+            'phones' => $phones,
             'hasoffices' => !empty($offices),
             'offices' => $offices,
             'socialblock' => self::social_block('card'),

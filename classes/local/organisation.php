@@ -24,8 +24,16 @@ namespace theme_nextgen\local;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class organisation {
-    /** @var string Phone number for Next Gen Entrepreneurship Development Ltd. */
-    public const DEFAULT_PHONE = '+237 652 704 736';
+    /** @var string Public phone numbers, one per line as Label|Number. */
+    public const DEFAULT_PHONE = "Orange|+237 694 189 082\nMTN|+237 652 704 736";
+
+    /** @var string Public contact email address. */
+    public const DEFAULT_EMAIL = 'nextgenentrepreneurshipdevelop@gmail.com';
+
+    /** @var array<string, string> Previous public settings to replace during upgrade. */
+    private const LEGACY_DEFAULTS = [
+        'contactphone' => '+237 652 704 736',
+    ];
 
     /** @var string Offices, one per line, written as Label|Address. */
     public const DEFAULT_OFFICES = "Main office|Opposite Tradex Nomayous, Yaoundé\nBranch|Carrefour Ekonou, Bertoua";
@@ -34,20 +42,32 @@ class organisation {
     private const LEGACY_HEROTEXT = 'Practical online courses designed to help you learn, practise, and reach the next step in your work.';
 
     /**
-     * Configured phone number with a dialable link.
+     * Configured phone numbers with dialable links.
      *
-     * @return array{display: string, url: string}|null
+     * @return array<int, array{label: string, display: string, url: string}>
      */
-    public static function phone(): ?array {
-        $display = trim((string) get_config('theme_nextgen', 'contactphone'));
-        if ($display === '') {
-            return null;
+    public static function phones(): array {
+        $raw = (string) get_config('theme_nextgen', 'contactphone');
+        $phones = [];
+        foreach (preg_split('/\R/', $raw) as $line) {
+            $line = trim($line);
+            if ($line === '') {
+                continue;
+            }
+            $parts = array_map('trim', explode('|', $line, 2));
+            $label = count($parts) === 2 ? clean_param($parts[0], PARAM_TEXT) : '';
+            $display = trim(count($parts) === 2 ? $parts[1] : $parts[0]);
+            if ($display === '') {
+                continue;
+            }
+            $dial = preg_replace('/[^0-9+]/', '', $display);
+            $phones[] = [
+                'label' => $label,
+                'display' => $display,
+                'url' => $dial !== '' ? 'tel:' . $dial : '',
+            ];
         }
-        $dial = preg_replace('/[^0-9+]/', '', $display);
-        return [
-            'display' => $display,
-            'url' => $dial !== '' ? 'tel:' . $dial : '',
-        ];
+        return $phones;
     }
 
     /**
@@ -66,6 +86,9 @@ class organisation {
         }
         if ($email === '' || $email === trim((string) ($CFG->noreplyaddress ?? ''))) {
             return '';
+        }
+        if (str_ends_with(strtolower($email), '@cumisolutions.io')) {
+            return self::DEFAULT_EMAIL;
         }
         return $email;
     }
@@ -199,15 +222,28 @@ class organisation {
      * Fill an empty phone or address setting, and move the home hero onto the project copy.
      */
     public static function install_defaults(): void {
+        global $CFG;
+
         $defaults = [
+            'contactemail' => self::DEFAULT_EMAIL,
             'contactphone' => self::DEFAULT_PHONE,
             'contactaddress' => self::DEFAULT_OFFICES,
         ];
         foreach ($defaults as $setting => $value) {
             $current = get_config('theme_nextgen', $setting);
-            if ($current === false || trim((string) $current) === '') {
+            $current = trim((string) $current);
+            if ($current === '' ||
+                    (isset(self::LEGACY_DEFAULTS[$setting]) && $current === self::LEGACY_DEFAULTS[$setting]) ||
+                    ($setting === 'contactemail' && str_ends_with(strtolower($current), '@cumisolutions.io'))) {
                 set_config($setting, $value, 'theme_nextgen');
             }
+        }
+
+        $supportemail = trim((string) ($CFG->supportemail ?? ''));
+        $noreplyaddress = trim((string) ($CFG->noreplyaddress ?? ''));
+        if ($supportemail === '' || $supportemail === $noreplyaddress ||
+                str_ends_with(strtolower($supportemail), '@cumisolutions.io')) {
+            set_config('supportemail', self::DEFAULT_EMAIL);
         }
 
         $herotext = get_config('theme_nextgen', 'herotext');

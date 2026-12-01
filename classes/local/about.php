@@ -43,7 +43,7 @@ class about {
         require_once($CFG->libdir . '/authlib.php');
 
         $offices = organisation::offices();
-        $phone = organisation::phone();
+        $phones = organisation::phones();
         $email = organisation::email();
 
         $images = [];
@@ -90,10 +90,10 @@ class about {
                 'positions' => self::lines('aboutfounderpositions'),
             ],
             'participants' => $participants,
-            'hascontact' => $offices || $phone || $email !== '',
+            'hascontact' => $offices || $phones || $email !== '',
             'offices' => $offices,
-            'hasphone' => $phone !== null,
-            'phone' => $phone ?? [],
+            'hasphone' => !empty($phones),
+            'phone' => $phones,
             'hasemail' => $email !== '',
             'email' => $email,
             'emailurl' => $email !== '' ? 'mailto:' . $email : '',

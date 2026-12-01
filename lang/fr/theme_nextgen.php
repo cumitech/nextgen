@@ -74,7 +74,7 @@ $string['linklistdesc'] = 'Un lien par ligne, au format Libellé|/chemin ou Libe
 $string['contactemail'] = 'Adresse de contact';
 $string['contactemaildesc'] = 'Affichée dans le pied de page et sur les pages À propos et Contact. Si elle est vide, le pied de page la masque et les pages utilisent l\'adresse d\'assistance du site.';
 $string['contactphone'] = 'Téléphone de contact';
-$string['contactphonedesc'] = 'Affiché dans le pied de page et sur les pages Contact et À propos. Laissez vide pour le masquer.';
+$string['contactphonedesc'] = 'Affiché dans le pied de page et sur les pages Contact et À propos. Saisissez un numéro par ligne au format Libellé|Numéro, ou laissez vide pour le masquer.';
 $string['contactaddress'] = 'Adresses des bureaux';
 $string['contactaddressdesc'] = 'Un bureau par ligne, au format Libellé|Adresse, par exemple Siège|Face Tradex Nomayous, Yaoundé. Affiché dans le pied de page et sur les pages Contact et À propos.';
 

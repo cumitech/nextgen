@@ -159,5 +159,10 @@ function xmldb_theme_nextgen_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110500, 'theme', 'nextgen');
     }
 
+    if ($oldversion < 2026120101) {
+        \theme_nextgen\local\organisation::install_defaults();
+        upgrade_plugin_savepoint(true, 2026120101, 'theme', 'nextgen');
+    }
+
     return true;
 }

@@ -38,10 +38,12 @@
                             {{#hasphone}}
                                 <div>
                                     <dt>{{#str}}contactphonelabel, theme_nextgen{{/str}}</dt>
-                                    <dd>
-                                        {{#phoneurl}}<a href="{{phoneurl}}">{{phone}}</a>{{/phoneurl}}
-                                        {{^phoneurl}}{{phone}}{{/phoneurl}}
-                                    </dd>
+                                    {{#phones}}
+                                        <dd>
+                                            {{#label}}{{label}}: {{/label}}{{#url}}<a href="{{url}}">{{display}}</a>{{/url}}
+                                            {{^url}}{{display}}{{/url}}
+                                        </dd>
+                                    {{/phones}}
                                 </div>
                             {{/hasphone}}
                             {{#hasemail}}

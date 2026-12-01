@@ -37,11 +37,19 @@ class social {
     /** @var array<string, string> Official NextGen Entrepreneurship & Development profiles. */
     public const DEFAULTS = [
         'facebookurl' => 'https://www.facebook.com/share/19i9JkkeL5/',
+        'instagramurl' => 'https://www.instagram.com/nextgenentrepdevltd?igsi=MWE3ZXp4ejZiMjVvdA==&utm_source=ig_contact_invite',
+        'tiktokurl' => 'https://www.tiktok.com/@nextgen.entrep.de?_r=1&_t=ZS-99CubJINIV2',
+        'xurl' => 'https://x.com/defave237?s=11',
+        'linkedinurl' => '',
+        'youtubeurl' => '',
+    ];
+
+    /** @var array<string, string> Previous profile URLs to replace during upgrade. */
+    private const LEGACY_DEFAULTS = [
+        'facebookurl' => '',
         'instagramurl' => 'https://www.instagram.com/nextgenentrepdevltd/',
         'tiktokurl' => 'https://www.tiktok.com/@nextgen.entrep.de',
         'xurl' => 'https://x.com/defave237',
-        'linkedinurl' => '',
-        'youtubeurl' => '',
     ];
 
     /**
@@ -78,7 +86,8 @@ class social {
                 continue;
             }
             $current = get_config('theme_nextgen', $setting);
-            if ($current === false || trim((string) $current) === '') {
+            if ($current === false || trim((string) $current) === '' ||
+                    (isset(self::LEGACY_DEFAULTS[$setting]) && $current === self::LEGACY_DEFAULTS[$setting])) {
                 set_config($setting, $url, 'theme_nextgen');
             }
         }

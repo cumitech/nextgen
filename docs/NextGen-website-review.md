@@ -18,7 +18,7 @@ Prepared for the client. October 2026.
 - [x] **Organisation references.** Home, About, and Contact show logos and links for MINEFOP, MINPMEESA, APME, ESRC, CGA, and ISTP for reference. The public copy makes clear that this listing does not imply partnership or affiliation, and logo permission is still to be confirmed record-by-record.
 - [x] **Payment for learners in Cameroon.** Checkout states that Mobile Money and card payments go through Campay, and that course access follows a confirmed payment.
 - [x] **Legal pages.** Privacy, Terms, Refund and Cancellation, and Accessibility pages use the site’s public-page design, are linked from the footer, and are available in English and French. The refund rule remains a request before any course activity starts.
-- [x] **Email and phone.** The footer, About, and Contact show the email address and +237 652 704 736 as working email and phone links, plus the Yaoundé and Bertoua offices.
+- [x] **Email and phone.** The footer, About, and Contact show the platform email and both Orange and MTN phone numbers as working links, plus the Yaoundé and Bertoua offices.
 - [x] **Social profiles that already exist.** Facebook, Instagram, TikTok, and X appear in the footer, on About, on Contact, and on the sign-in page. LinkedIn and YouTube use the same places and stay hidden until a real address is saved.
 - [x] **Registration page.** Sign-in and create-account share one page, with a switch between them and a way back to the catalogue.
 - [x] **Mobile layouts.** Home, catalogue, course page, checkout, and sign-in each have a layout for phone screens.

@@ -74,7 +74,7 @@ $string['linklistdesc'] = 'One link per line, written as Label|/path or Label|ht
 $string['contactemail'] = 'Contact email';
 $string['contactemaildesc'] = 'Shown in the footer and on the About and Contact pages. When empty, the footer hides it and the pages use the site support email.';
 $string['contactphone'] = 'Contact phone';
-$string['contactphonedesc'] = 'Shown in the footer and on the Contact and About pages. Leave empty to hide it.';
+$string['contactphonedesc'] = 'Shown in the footer and on the Contact and About pages. Enter one number per line as Label|Number, or leave empty to hide.';
 $string['contactaddress'] = 'Office addresses';
 $string['contactaddressdesc'] = 'One office per line, written as Label|Address, for example Main office|Opposite Tradex Nomayous, Yaoundé. Shown in the footer and on the Contact and About pages.';
 
