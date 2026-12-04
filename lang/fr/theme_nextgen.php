@@ -255,7 +255,6 @@ $string['courseincludes'] = 'Ce cours comprend';
 $string['courseenrol'] = 'S\'inscrire';
 $string['coursecontinue'] = 'Continuer';
 $string['courseprice'] = 'Prix';
-$string['checkouttitle'] = 'Terminer l\'inscription';
 $string['checkoutback'] = 'Retour au cours';
 $string['checkoutpaytitle'] = 'Paiement';
 $string['checkoutaccount'] = 'Connecté en tant que';

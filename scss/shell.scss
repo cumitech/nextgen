@@ -6025,7 +6025,9 @@ body.nextgen.nextgen-enrol-checkout .drawer-toggles {
 }
 
 body.nextgen .ng-checkout {
+  box-sizing: border-box;
   color: var(--ng-text);
+  width: 100%;
 }
 
 body.nextgen .ng-checkout-band {
@@ -6087,15 +6089,6 @@ body.nextgen .ng-checkout-back {
 body.nextgen .ng-checkout-back:hover {
   color: #fff;
   text-decoration: underline;
-}
-
-body.nextgen .ng-checkout-kicker {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0 0 0.45rem;
-  text-transform: uppercase;
 }
 
 body.nextgen .ng-checkout-title {
