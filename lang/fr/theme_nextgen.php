@@ -62,10 +62,6 @@ $string['customnavdesc'] = 'Un lien par ligne, au format Libellé|/chemin ou Lib
 $string['unaddableblocks'] = 'Blocs non ajoutables';
 $string['unaddableblocks_desc'] = 'Noms de blocs séparés par des virgules, qui ne doivent pas être proposés avec ce thème. La valeur par défaut masque les anciens blocs de navigation déjà remplacés par Boost.';
 
-$string['footerabout'] = 'Texte de présentation';
-$string['footeraboutdesc'] = 'Courte description affichée dans la colonne de marque du pied de page.';
-$string['footeraboutdefault'] = 'NextGen Academy est la plateforme d’apprentissage de Next Gen Entrepreneurship Development Ltd. Découvrez les cours d’entrepreneuriat publiés, consultez les détails de chaque cours ou contactez-nous pour une formation de groupe.';
-
 $string['quicklinks'] = 'Liens rapides';
 $string['learninglinks'] = 'Apprentissage';
 $string['supportlinks'] = 'Assistance';

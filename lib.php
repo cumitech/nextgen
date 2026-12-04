@@ -622,10 +622,6 @@ function theme_nextgen_localised_setting($theme, string $name, string $stringkey
         'herotext' => [
             'Practical online courses designed to help you learn, practise, and reach the next step in your work.',
         ],
-        'footerabout' => [
-            'Practical online courses for people who want to learn, practise, and move their work forward.',
-            'Des cours en ligne pratiques pour celles et ceux qui veulent apprendre, s\'exercer et faire avancer leur activité.',
-        ],
     ];
     $storedcopy = $normalise($stored);
     $defaults = array_merge([$english], $knowndefaults[$name] ?? []);
@@ -809,8 +805,6 @@ function theme_nextgen_custom_nav_items(): array {
  * @return array
  */
 function theme_nextgen_footer_context($theme): array {
-    $about = theme_nextgen_localised_setting($theme, 'footerabout', 'footeraboutdefault');
-
     $columns = [];
     $groups = [
         'quicklinks' => get_string('quicklinks', 'theme_nextgen'),
@@ -832,6 +826,12 @@ function theme_nextgen_footer_context($theme): array {
     $email = trim(theme_nextgen_setting($theme, 'contactemail'));
     if ($email !== '' && !validate_email($email)) {
         $email = '';
+    }
+    $emailparts = [];
+    if ($email !== '') {
+        $emailparts = array_map(static function(string $part): array {
+            return ['part' => $part];
+        }, preg_split('/(?<=[@.])/', $email));
     }
     $phones = \theme_nextgen\local\organisation::phones();
     $offices = \theme_nextgen\local\organisation::offices();
@@ -860,7 +860,6 @@ function theme_nextgen_footer_context($theme): array {
 
     return [
         'sitename' => theme_nextgen_app_name(),
-        'about' => format_text($about, FORMAT_HTML, ['context' => context_system::instance()]),
         'columns' => $columns,
         'hassocial' => !empty($social),
         'social' => $social,
@@ -869,6 +868,7 @@ function theme_nextgen_footer_context($theme): array {
         'hascontact' => ($email !== '' || !empty($phones) || $offices),
         'offices' => $offices,
         'contactemail' => $email,
+        'contactemailparts' => $emailparts,
         'phones' => $phones,
         'copyright' => $copyright,
         'privacyurl' => $privacy,

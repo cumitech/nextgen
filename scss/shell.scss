@@ -662,12 +662,16 @@ body.nextgen .ng-footer-grid {
   grid-template-columns: minmax(14rem, 1.4fr);
 }
 
+body.nextgen .ng-footer-brand {
+  min-width: 0;
+}
+
 body.nextgen .ng-footer-brand-link {
   align-items: center;
   color: #fff;
   display: inline-flex;
   gap: 0.7rem;
-  margin: 0 0 1rem;
+  margin: 1rem 0 0;
   text-decoration: none;
 }
 
@@ -691,17 +695,6 @@ body.nextgen .ng-footer-name {
   margin: 0;
 }
 
-body.nextgen .ng-footer-about {
-  color: #c5d5dc;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  max-width: 36ch;
-}
-
-body.nextgen .ng-footer-about p:last-child {
-  margin-bottom: 0;
-}
-
 body.nextgen .ng-footer-heading {
   color: var(--ng-yellow);
   font-size: 0.8125rem;
@@ -720,6 +713,13 @@ body.nextgen .ng-footer-policies {
 
 body.nextgen .ng-footer-links li + li {
   margin-top: 0.45rem;
+}
+
+body.nextgen .ng-footer-email {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 body.nextgen .ng-footer-office {

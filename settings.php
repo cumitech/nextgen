@@ -108,14 +108,6 @@ if ($ADMIN->fulltree) {
 
     $page = new admin_settingpage('theme_nextgen_footer', get_string('footersettings', 'theme_nextgen'));
 
-    $setting = new admin_setting_confightmleditor(
-        'theme_nextgen/footerabout',
-        get_string('footerabout', 'theme_nextgen'),
-        get_string('footeraboutdesc', 'theme_nextgen'),
-        get_string('footeraboutdefault', 'theme_nextgen')
-    );
-    $page->add($setting);
-
     $setting = new admin_setting_configtextarea(
         'theme_nextgen/quicklinks',
         get_string('quicklinks', 'theme_nextgen'),

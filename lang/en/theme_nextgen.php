@@ -62,10 +62,6 @@ $string['customnavdesc'] = 'One link per line, written as Label|/path or Label|h
 $string['unaddableblocks'] = 'Unaddable blocks';
 $string['unaddableblocks_desc'] = 'Comma-separated block names that should not be offered on this theme. The default hides the legacy navigation blocks that Boost already replaces.';
 
-$string['footerabout'] = 'About text';
-$string['footeraboutdesc'] = 'Short description shown in the footer brand column.';
-$string['footeraboutdefault'] = 'NextGen Academy is the learning platform of Next Gen Entrepreneurship Development Ltd. Explore published entrepreneurship courses, review each course’s details, or contact us about group training.';
-
 $string['quicklinks'] = 'Quick links';
 $string['learninglinks'] = 'Learning';
 $string['supportlinks'] = 'Support';
