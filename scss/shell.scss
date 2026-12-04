@@ -6710,6 +6710,13 @@ body.nextgen .ng-checkout-account-email {
   }
 }
 
+@media (min-width: 992px) {
+  body.nextgen.nextgen-enrol-checkout .ng-checkout-band {
+    margin-left: -1rem;
+    width: calc(100% + 2rem);
+  }
+}
+
 @media (max-width: 767.98px) {
   body.nextgen.nextgen-course {
     overflow-x: clip;
