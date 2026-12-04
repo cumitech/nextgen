@@ -6290,19 +6290,7 @@ body.nextgen .ng-enrol-instance-body {
 }
 
 body.nextgen .ng-enrol-fee-cost {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
   margin: 0 0 0.45rem;
-}
-
-body.nextgen .ng-enrol-fee-label {
-  color: var(--ng-text-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 body.nextgen .ng-enrol-fee-value {
@@ -6422,7 +6410,6 @@ body.nextgen .ng-checkout-cover {
 
 body.nextgen .ng-checkout-summary h2,
 body.nextgen .ng-checkout-summary .ng-course-includes,
-body.nextgen .ng-checkout-summary .ng-checkout-price-label,
 body.nextgen .ng-checkout-summary .ng-checkout-price,
 body.nextgen .ng-checkout-account {
   padding-left: 0;
@@ -6441,16 +6428,6 @@ body.nextgen .ng-checkout-summary h2 {
   margin: 0;
   padding-left: 0;
   padding-right: 0;
-}
-
-body.nextgen .ng-checkout-price-label {
-  color: var(--ng-text-muted);
-  display: none;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin: 0 0 0.25rem;
-  text-transform: uppercase;
 }
 
 body.nextgen .ng-checkout-price {
@@ -6580,10 +6557,6 @@ body.nextgen .ng-checkout-account-email {
     padding: 0;
   }
 
-  body.nextgen .ng-checkout-summary .ng-checkout-price-label {
-    display: none;
-  }
-
   body.nextgen .ng-checkout-summary .ng-checkout-price {
     align-self: start;
     font-size: 1.15rem;
@@ -6699,8 +6672,8 @@ body.nextgen .ng-checkout-account-email {
 
   body.nextgen .ng-checkout-summary h2,
   body.nextgen .ng-checkout-summary .ng-course-includes,
-  body.nextgen .ng-checkout-summary .ng-checkout-price-label,
   body.nextgen .ng-checkout-summary .ng-checkout-price,
+  body.nextgen .ng-checkout-summary .ng-course-facts,
   body.nextgen .ng-checkout-account {
     padding-left: 1.15rem;
     padding-right: 1.15rem;
@@ -6709,10 +6682,6 @@ body.nextgen .ng-checkout-account-email {
   body.nextgen .ng-checkout-summary h2 {
     font-size: 1.15rem;
     margin-top: 1rem;
-  }
-
-  body.nextgen .ng-checkout-price-label {
-    display: block;
   }
 
   body.nextgen .ng-checkout-price {
