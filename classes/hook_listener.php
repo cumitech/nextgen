@@ -25,6 +25,30 @@ namespace theme_nextgen;
  */
 class hook_listener {
     /**
+     * Serve public pages and apply request routing after Moodle configuration.
+     *
+     * @param \core\hook\after_config $hook
+     */
+    public static function after_config(\core\hook\after_config $hook): void {
+        global $CFG;
+
+        if (during_initial_install() || !empty($CFG->upgraderunning)) {
+            return;
+        }
+        if (($CFG->theme ?? '') === 'nextgen') {
+            theme_nextgen_allow_public_entry();
+            theme_nextgen_open_public_blog();
+            theme_nextgen_allow_public_blog_read();
+            theme_nextgen_guard_blog_actions();
+            theme_nextgen_serve_unrewritten_module();
+            theme_nextgen_publish_public_paths();
+            theme_nextgen_redirect_site_support();
+            \theme_nextgen\local\module_page::redirect_plain_section();
+        }
+        \theme_nextgen\local\course_page::serve_public_course();
+    }
+
+    /**
      * Send guests and signed-out visitors from the empty dashboard to the landing page.
      *
      * @param \core\hook\output\before_http_headers $hook

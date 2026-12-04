@@ -1959,7 +1959,7 @@ function theme_nextgen_prepare_card_facts(array $courseids): void {
                 $cost = $defaults['cost'];
             }
             if ($cost > 0 && preg_match('/^[A-Z]{3}$/', $currency)) {
-                $fact['feeprice'] = \core_payment\helper::get_cost_as_string($cost, $currency);
+                $fact['feeprice'] = theme_nextgen_format_cost($cost, $currency);
                 $fact['feeamount'] = $cost;
                 $fact['feecurrency'] = $currency;
                 theme_nextgen_card_facts((int) $row->courseid, $fact);
@@ -2308,9 +2308,35 @@ function theme_nextgen_course_commercial(int $courseid): array {
 }
 
 /**
+ * Format a cost for display, keeping the XAF code before its amount.
+ *
+ * @param float $amount
+ * @param string $currency
+ * @return string
+ */
+function theme_nextgen_format_cost(float $amount, string $currency): string {
+    $currency = strtoupper(trim($currency));
+    $formatted = \core_payment\helper::get_cost_as_string($amount, $currency);
+    if ($currency !== 'XAF') {
+        return $formatted;
+    }
+
+    if (preg_match('/^XAF[\s\x{00A0}\x{202F}]+(.+)$/u', $formatted, $matches) === 1) {
+        return 'XAF ' . trim($matches[1]);
+    }
+
+    if (preg_match('/^(.*?)[\s\x{00A0}\x{202F}]*XAF$/u', $formatted, $matches) !== 1) {
+        debugging('Unable to normalize XAF currency position in formatted cost.', DEBUG_DEVELOPER);
+        return $formatted;
+    }
+
+    return 'XAF ' . trim($matches[1]);
+}
+
+/**
  * Format a stored price for the card.
  *
- * A bare number uses the site fee currency. Text that already names a currency is kept.
+ * A bare number uses the site fee currency. Other currencies are kept as entered.
  *
  * @param string $raw
  * @param string $currency
@@ -2321,6 +2347,9 @@ function theme_nextgen_format_price(string $raw, string $currency = ''): string 
     if ($raw === '') {
         return '';
     }
+    if (preg_match('/^([0-9](?:[0-9.,\s\x{00A0}\x{202F}]*[0-9])?)[\s\x{00A0}\x{202F}]*XAF$/iu', $raw, $matches) === 1) {
+        return 'XAF ' . trim($matches[1]);
+    }
     if (preg_match('/[^0-9.,\s]/', $raw)) {
         return $raw;
     }
@@ -2329,7 +2358,7 @@ function theme_nextgen_format_price(string $raw, string $currency = ''): string 
         return '';
     }
     if (preg_match('/^[A-Z]{3}$/', $currency)) {
-        return \core_payment\helper::get_cost_as_string($number, $currency);
+        return theme_nextgen_format_cost($number, $currency);
     }
     return number_format($number, 2);
 }
@@ -2365,7 +2394,7 @@ function theme_nextgen_course_price_details(int $courseid, string $manual = ''):
     $fee = theme_nextgen_enrol_fee_amount($courseid);
     if ($fee['amount'] > 0 && preg_match('/^[A-Z]{3}$/', $fee['currency'])) {
         return [
-            'price' => \core_payment\helper::get_cost_as_string($fee['amount'], $fee['currency']),
+            'price' => theme_nextgen_format_cost($fee['amount'], $fee['currency']),
             'amount' => $fee['amount'],
             'currency' => $fee['currency'],
         ];
@@ -2385,7 +2414,7 @@ function theme_nextgen_course_price_details(int $courseid, string $manual = ''):
     }
     if ($defaults['cost'] > 0 && $defaults['currency'] !== '') {
         return [
-            'price' => \core_payment\helper::get_cost_as_string($defaults['cost'], $defaults['currency']),
+            'price' => theme_nextgen_format_cost($defaults['cost'], $defaults['currency']),
             'amount' => $defaults['cost'],
             'currency' => $defaults['currency'],
         ];
@@ -2457,7 +2486,7 @@ function theme_nextgen_enrol_fee_amount(int $courseid): array {
 function theme_nextgen_enrol_fee_price(int $courseid): string {
     $fee = theme_nextgen_enrol_fee_amount($courseid);
     return $fee['amount'] > 0 && preg_match('/^[A-Z]{3}$/', $fee['currency'])
-        ? \core_payment\helper::get_cost_as_string($fee['amount'], $fee['currency'])
+        ? theme_nextgen_format_cost($fee['amount'], $fee['currency'])
         : '';
 }
 
@@ -2617,7 +2646,7 @@ function theme_nextgen_enrol_fee_xaf_price(int $courseid): string {
         return '';
     }
 
-    return \core_payment\helper::get_cost_as_string((float) $amount, 'XAF');
+    return theme_nextgen_format_cost((float) $amount, 'XAF');
 }
 
 /**
@@ -3306,7 +3335,7 @@ function theme_nextgen_catalogue_filter_rows(array $courseids): array {
     $defaults = theme_nextgen_fee_defaults();
     $fallback = '';
     if ($defaults['cost'] > 0 && $defaults['currency'] !== '') {
-        $fallback = \core_payment\helper::get_cost_as_string($defaults['cost'], $defaults['currency']);
+        $fallback = theme_nextgen_format_cost($defaults['cost'], $defaults['currency']);
     }
 
     $rows = [];
@@ -3449,7 +3478,7 @@ function theme_nextgen_catalogue_fee_prices(array $courseids): array {
             $cost = $defaults['cost'];
         }
         if ($cost > 0 && preg_match('/^[A-Z]{3}$/', $currency)) {
-            $prices[$courseid] = \core_payment\helper::get_cost_as_string($cost, $currency);
+            $prices[$courseid] = theme_nextgen_format_cost($cost, $currency);
         }
     }
     return $prices;
@@ -3962,28 +3991,6 @@ function theme_nextgen_guard_blog_actions(): void {
     redirect(new moodle_url('/login/index.php', [
         'wantsurl' => $wants->out_as_local_url(false),
     ]));
-}
-
-/**
- * Serve the public course page before course/view.php requires a login.
- */
-function theme_nextgen_after_config(): void {
-    global $CFG;
-
-    if (during_initial_install() || !empty($CFG->upgraderunning)) {
-        return;
-    }
-    if (($CFG->theme ?? '') === 'nextgen') {
-        theme_nextgen_allow_public_entry();
-        theme_nextgen_open_public_blog();
-        theme_nextgen_allow_public_blog_read();
-        theme_nextgen_guard_blog_actions();
-        theme_nextgen_serve_unrewritten_module();
-        theme_nextgen_publish_public_paths();
-        theme_nextgen_redirect_site_support();
-        \theme_nextgen\local\module_page::redirect_plain_section();
-    }
-    \theme_nextgen\local\course_page::serve_public_course();
 }
 
 /**

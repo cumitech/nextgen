@@ -38,7 +38,16 @@ const formatPrice = (amount, currency) => {
         options.minimumFractionDigits = 0;
         options.maximumFractionDigits = 0;
     }
-    return new Intl.NumberFormat(document.documentElement.lang || 'en', options).format(amount);
+    const formatter = new Intl.NumberFormat(document.documentElement.lang || 'en', options);
+    if (currency === 'XAF') {
+        const numeric = formatter.formatToParts(amount)
+            .filter((part) => part.type !== 'currency')
+            .map((part) => part.value)
+            .join('')
+            .trim();
+        return `XAF ${numeric}`;
+    }
+    return formatter.format(amount);
 };
 
 /**

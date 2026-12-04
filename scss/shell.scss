@@ -6033,12 +6033,12 @@ body.nextgen .ng-checkout-band {
   box-sizing: border-box;
   color: #fff;
   isolation: isolate;
-  margin-left: -1rem;
+  margin-left: 0;
   min-height: 15rem;
   overflow: hidden;
   padding: 2.5rem 0 3.75rem;
   position: relative;
-  width: calc(100% + 2rem);
+  width: 100%;
 }
 
 body.nextgen .ng-checkout-band::after {
@@ -6504,7 +6504,7 @@ body.nextgen .ng-checkout-account-email {
 
 @media (max-width: 899.98px) {
   body.nextgen .ng-checkout-band {
-    min-height: 12rem;
+    min-height: 0;
     padding: 1.35rem 0 2.6rem;
   }
 

@@ -26,6 +26,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
+        'hook' => \core\hook\after_config::class,
+        'callback' => \theme_nextgen\hook_listener::class . '::after_config',
+    ],
+    [
         'hook' => \core\hook\navigation\primary_extend::class,
         'callback' => \theme_nextgen\hook_listener::class . '::extend_primary_navigation',
     ],
