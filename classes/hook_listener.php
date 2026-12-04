@@ -36,6 +36,7 @@ class hook_listener {
             return;
         }
         if (($CFG->theme ?? '') === 'nextgen') {
+            require_once(__DIR__ . '/../lib.php');
             theme_nextgen_allow_public_entry();
             theme_nextgen_open_public_blog();
             theme_nextgen_allow_public_blog_read();
