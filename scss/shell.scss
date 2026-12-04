@@ -6429,6 +6429,10 @@ body.nextgen .ng-checkout-account {
   padding-right: 0;
 }
 
+body.nextgen .ng-checkout-summary .ng-course-facts {
+  grid-column: 1 / -1;
+}
+
 body.nextgen .ng-checkout-summary h2 {
   align-self: end;
   font-size: 1rem;

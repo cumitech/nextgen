@@ -2158,6 +2158,29 @@ function theme_nextgen_course_card_data(core_course_list_element $course): array
     $pricedetails = theme_nextgen_course_price_details((int) $course->id, $commercial['price']);
     $price = $pricedetails['price'];
 
+    $facts = [];
+    if ($fact !== null) {
+        $extra = $fact['extra'];
+        $language = theme_nextgen_course_language(
+            $extra['nglanguage'] ?? '',
+            (string) ($course->lang ?? '')
+        );
+        $coursefacts = [
+            'courselevel' => $extra['nglevel'] ?? '',
+            'courselength' => $extra['ngduration'] ?? '',
+            'courseeffort' => $extra['ngeffort'] ?? '',
+            'courselanguage' => $language['label'],
+        ];
+        foreach ($coursefacts as $stringkey => $value) {
+            if ($value !== '') {
+                $facts[] = [
+                    'label' => get_string($stringkey, 'theme_nextgen'),
+                    'value' => $value,
+                ];
+            }
+        }
+    }
+
     $excerpt = '';
     if ($course->has_summary()) {
         $formatted = format_text($course->summary, (int) $course->summaryformat, [
@@ -2205,6 +2228,8 @@ function theme_nextgen_course_card_data(core_course_list_element $course): array
         'pricecurrency' => in_array($pricedetails['currency'], ['XAF', 'USD'], true)
             ? $pricedetails['currency']
             : '',
+        'hasfacts' => !empty($facts),
+        'facts' => $facts,
         'actionurl' => $actionurl,
         'actionlabel' => $actionlabel,
         'hasenrolments' => $students !== '',
@@ -4130,6 +4155,7 @@ function theme_nextgen_enrol_checkout_context(
 ): array {
     global $SESSION, $USER;
 
+    theme_nextgen_prepare_card_facts([(int) $course->id]);
     $listelement = new core_course_list_element($course);
     $card = theme_nextgen_course_card_data($listelement);
     $context = context_course::instance((int) $course->id);
@@ -4226,6 +4252,8 @@ function theme_nextgen_enrol_checkout_context(
         'price' => $price,
         'priceamount' => $card['priceamount'] ?? '',
         'pricecurrency' => $card['pricecurrency'] ?? '',
+        'hasfacts' => $card['hasfacts'],
+        'facts' => $card['facts'],
         'hasxafprice' => $xafprice !== '',
         'xafprice' => $xafprice,
         'hasincludes' => !empty($includes),

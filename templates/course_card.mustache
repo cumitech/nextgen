@@ -51,8 +51,19 @@
                 {{/hasreviews}}
             </p>
         {{/hasrating}}
+        {{#hasfacts}}
+            <dl class="ng-course-facts">
+                {{#facts}}
+                    <div class="ng-course-fact">
+                        <dt>{{label}}</dt>
+                        <dd>{{value}}</dd>
+                    </div>
+                {{/facts}}
+            </dl>
+        {{/hasfacts}}
         <p class="ng-course-commerce">
             {{#hasprice}}
+                <span class="ng-course-price-label">{{#str}}courseprice, theme_nextgen{{/str}}</span>
                 <span class="ng-course-price"{{#pricecurrency}} data-ng-price-amount="{{priceamount}}" data-ng-price-currency="{{pricecurrency}}"{{/pricecurrency}}>{{price}}</span>
             {{/hasprice}}
                 <span class="ng-course-stats">

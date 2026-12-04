@@ -120,6 +120,16 @@
                     <p class="ng-checkout-price-label">{{#str}}courseprice, theme_nextgen{{/str}}</p>
                     <p class="ng-checkout-price"{{#pricecurrency}} data-ng-price-amount="{{priceamount}}" data-ng-price-currency="{{pricecurrency}}"{{/pricecurrency}}>{{price}}</p>
                 {{/hasprice}}
+                {{#hasfacts}}
+                    <dl class="ng-course-facts">
+                        {{#facts}}
+                            <div class="ng-course-fact">
+                                <dt>{{label}}</dt>
+                                <dd>{{value}}</dd>
+                            </div>
+                        {{/facts}}
+                    </dl>
+                {{/hasfacts}}
                 {{#hasxafprice}}
                     <p class="ng-checkout-xaf-price">
                         <span>{{#str}}checkoutxafcharge, theme_nextgen{{/str}}</span>
