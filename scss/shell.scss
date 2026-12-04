@@ -6673,8 +6673,12 @@ body.nextgen .ng-checkout-account-email {
   body.nextgen .ng-checkout-summary h2,
   body.nextgen .ng-checkout-summary .ng-course-includes,
   body.nextgen .ng-checkout-summary .ng-checkout-price,
-  body.nextgen .ng-checkout-summary .ng-course-facts,
   body.nextgen .ng-checkout-account {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  body.nextgen .ng-checkout-summary .ng-course-fact {
     padding-left: 1.15rem;
     padding-right: 1.15rem;
   }
